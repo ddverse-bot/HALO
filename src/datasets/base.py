@@ -9,11 +9,8 @@ returns a dict of this shape:
         "y":        np.ndarray [N]      # integer class labels, 0..K-1
         "valence":  np.ndarray [N] | None
         "arousal":  np.ndarray [N] | None
-        "subject":  np.ndarray [N]      # subject/session id, or zeros if unavailable
+        "subject":  np.ndarray [N]      
     }
-
-Everything below operates on that dict shape only, so it's the same code
-across all five datasets.
 """
 from pathlib import Path
 
@@ -25,7 +22,7 @@ from sklearn.model_selection import train_test_split
 
 
 # ---------------------------------------------------------------------------
-# Inspection helpers (run these first when writing/adapting a new loader)
+# Inspection helpers 
 # ---------------------------------------------------------------------------
 def tree(path, max_depth: int = 3, max_files: int = 25):
     """Print a shallow directory tree — use this before writing a loader so
@@ -90,9 +87,7 @@ def covariances_to_tangent(covs: np.ndarray) -> np.ndarray:
     return z
 
 
-# ---------------------------------------------------------------------------
-# Split + label-budget sampling (identical logic across all datasets)
-# ---------------------------------------------------------------------------
+
 def split_dataset(data: dict, val_size: float = 0.15, test_size: float = 0.15,
                    seed: int = 42):
     """Stratified train/val/test split on `data["y"]`. Test is carved out
@@ -172,9 +167,6 @@ def make_loader(data_train: dict, labeled_idx, batch_size: int = 64) -> DataLoad
                        shuffle=True, drop_last=False)
 
 
-# ---------------------------------------------------------------------------
-# Common column-cleanup used by every ADAPT ME loader
-# ---------------------------------------------------------------------------
 def encode_labels(y_raw: np.ndarray):
     """Map arbitrary label values (strings or ints) to contiguous 0..K-1 ints."""
     classes, y = np.unique(y_raw, return_inverse=True)
