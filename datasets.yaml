@@ -1,0 +1,26 @@
+# Edit these paths to wherever each dataset lives on your machine / Kaggle input.
+# `python scripts/run_sweep.py` reads --data-dir directly, but this file is a
+# convenient single place to keep track of all five paths + filenames.
+
+seed:
+  data_dir: /kaggle/input/seed-dataset
+  filename: seed.csv
+  precomputed: true
+
+case:
+  data_dir: /kaggle/input/datasets/jotiradityabanerjee/case-dataset
+  filename: case.csv
+
+wesad:
+  data_dir: /kaggle/input/wesad-dataset
+  filename: wesad.csv
+  precomputed: true
+
+swell:
+  data_dir: /kaggle/input/swell-dataset
+  filename: swell.csv
+  precomputed: true
+
+emotions:
+  data_dir: /kaggle/input/eeg-brainwave-dataset-feeling-emotions
+  filename: emotions.csv
