@@ -1,13 +1,3 @@
-"""
-HALO's Gaussian-latent DomainEncoder + a generic classifier head.
-
-Identical architecture to what's in both your working notebooks
-(halo_case_case_metrics.ipynb, halo_emotions_emotions_metrics.ipynb) — just
-factored out once instead of copy-pasted per dataset, with `CaseClassifierHead`
-/ `EmotionsClassifierHead` collapsed into one generic `ClassifierHead` and
-`HALOCaseOnly` / `HALOEmotionsOnly` collapsed into one generic
-`HALOSingleDomain`. Behavior is unchanged.
-"""
 import torch
 import torch.nn as nn
 
