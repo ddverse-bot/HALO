@@ -1,20 +1,5 @@
 """
-WESAD dataset loader -- ADAPT ME TEMPLATE.
-
-Follows the preprocessing your ICASSP draft specifies (Sec. 7): chest
-RespiBAN (700 Hz) + wrist E4 (BVP 64Hz, EDA/TEMP 4Hz, ACC 32Hz), 60s windows,
-binary stress label (or baseline/stress/amusement 3-class), windowed
-multi-channel covariance -> Riemannian tangent space.
-
-I don't have your working WESAD notebook, so verify column/file names with
-    from src.datasets.base import tree, preview_csvs
-    tree(WESAD_DIR); preview_csvs(WESAD_DIR)
-before trusting this, same as the SEED template.
-
-WESAD ships per-subject pickle files (S2.pkl, S3.pkl, ...) in the official
-release, not a single flat CSV -- `_load_raw_pickles()` is the realistic path
-for the official format. If you're working from a pre-flattened CSV export
-instead, `_load_precomputed()` mirrors the CASE loader.
+WESAD dataset loader 
 """
 from pathlib import Path
 
@@ -86,10 +71,6 @@ def _load_raw_pickles(wesad_dir: Path, window_sec: int = 60) -> dict:
         with open(subj_file, "rb") as f:
             data = pickle.load(f, encoding="latin1")
 
-        # ADAPT ME: pull chest + wrist channels, resample to a common rate,
-        # window into `window_sec`-second segments, majority-vote the label
-        # per window. Placeholder below assumes you've already produced
-        # `windows` [n_windows, n_channels, n_samples] and `labels` [n_windows].
         raise NotImplementedError(
             "Fill in WESAD per-subject windowing for your copy of the pickle "
             "format (see WESAD README for 'signal'/'label' dict layout), "
