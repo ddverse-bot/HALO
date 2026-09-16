@@ -1,15 +1,5 @@
 """
-SWELL(-KW) dataset loader -- ADAPT ME TEMPLATE.
-
-Follows the preprocessing your ICASSP draft specifies (Sec. 7): ECG-derived
-HRV + skin conductance (+ optional behavior/keystroke features), windowed
-covariance, neutral vs stress (time-pressure/interruption) label ->
-Riemannian tangent space.
-
-I don't have your working SWELL notebook, so verify column/file names with
-    from src.datasets.base import tree, preview_csvs
-    tree(SWELL_DIR); preview_csvs(SWELL_DIR)
-before trusting this, same as the SEED/WESAD templates.
+SWELL dataset loader 
 """
 from pathlib import Path
 
