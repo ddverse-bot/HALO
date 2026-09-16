@@ -1,12 +1,9 @@
 """
-EEG Brainwave Dataset: Feeling Emotions (Kaggle: birdy654) loader — ported
-directly from halo_emotions_emotions_metrics.ipynb.
+EEG Brainwave Dataset: Feeling Emotions (Kaggle: birdy654) loader
 
 Loads emotions.csv and uses its `label` column (NEGATIVE / NEUTRAL /
 POSITIVE) as the classification target. The dataset ships pre-extracted
-per-trial statistical/FFT features directly (mean_0_a, fft_0_b, ...), so
-unlike SEED/WESAD/SWELL there's no raw-epoch/covariance step here -- every
-non-label column is loaded straight into the flat feature matrix.
+per-trial statistical/FFT features directly (mean_0_a, fft_0_b, ...)
 """
 from pathlib import Path
 
