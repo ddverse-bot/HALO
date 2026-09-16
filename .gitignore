@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*_results_raw.csv
+*_summary_table.csv
+.DS_Store
+*.egg-info/
+.venv/
+venv/
