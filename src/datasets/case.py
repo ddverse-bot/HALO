@@ -1,9 +1,6 @@
 """
-CASE dataset loader — ported directly from halo_case_case_metrics.ipynb.
+CASE dataset loader — ported directly 
 
-Loads case.csv and uses its `class_label` column as the classification
-target. `valence` / `arousal` are loaded for reference but are not used as
-the training target here (kept for parity with the standard dict shape).
 """
 from pathlib import Path
 
