@@ -1,10 +1,5 @@
 """
 Dataset-agnostic training loop for a single (label budget, seed) run.
-
-Ported from `train_one_run` in halo_case_case_metrics.ipynb /
-halo_emotions_emotions_metrics.ipynb, generalized to take any dataset dict
-of the standard shape (tangent/y/valence/arousal/subject) instead of being
-hardcoded to CASE or Emotions.
 """
 import torch
 import torch.nn.functional as F
