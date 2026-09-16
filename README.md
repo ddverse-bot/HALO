@@ -17,6 +17,8 @@ Fisher–Rao + Semantic FGW Alignment
         ↓
 Affective Prediction
 ```
+## Repository
+```text
 HALO/
 ├── src/
 │   ├── datasets/      # Dataset loading & preprocessing
@@ -29,4 +31,6 @@ HALO/
 ├── scripts/
 │   └── run_sweep.py   # Label-budget experiments
 └── requirements.txt
+```
+
 The implementation supports experiments on SEED, CASE, WESAD, SWELL, and Brainwave EEG datasets.
