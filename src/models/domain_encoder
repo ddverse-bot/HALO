@@ -1,0 +1,71 @@
+"""
+HALO's Gaussian-latent DomainEncoder + a generic classifier head.
+
+Identical architecture to what's in both your working notebooks
+(halo_case_case_metrics.ipynb, halo_emotions_emotions_metrics.ipynb) — just
+factored out once instead of copy-pasted per dataset, with `CaseClassifierHead`
+/ `EmotionsClassifierHead` collapsed into one generic `ClassifierHead` and
+`HALOCaseOnly` / `HALOEmotionsOnly` collapsed into one generic
+`HALOSingleDomain`. Behavior is unchanged.
+"""
+import torch
+import torch.nn as nn
+
+
+class DomainEncoder(nn.Module):
+    """Maps raw flat/tangent feature vectors into a Gaussian latent (mu, sigma)."""
+
+    def __init__(self, in_dim: int, hidden_dim: int = 128, latent_dim: int = 64):
+        super().__init__()
+        self.trunk = nn.Sequential(
+            nn.Linear(in_dim, hidden_dim), nn.BatchNorm1d(hidden_dim), nn.ReLU(),
+            nn.Linear(hidden_dim, hidden_dim), nn.BatchNorm1d(hidden_dim), nn.ReLU(),
+        )
+        self.mu_head = nn.Linear(hidden_dim, latent_dim)
+        self.logvar_head = nn.Linear(hidden_dim, latent_dim)
+
+    def forward(self, x):
+        h = self.trunk(x)
+        mu = self.mu_head(h)
+        logvar = self.logvar_head(h).clamp(min=-6.0, max=6.0)  # keep sigma in a sane range
+        sigma = torch.exp(0.5 * logvar)
+        return mu, sigma
+
+
+def reparameterize(mu: torch.Tensor, sigma: torch.Tensor, sample: bool) -> torch.Tensor:
+    """Sample z = mu + eps*sigma during training; use the mean directly at
+    eval/test time for a deterministic prediction."""
+    if not sample:
+        return mu
+    eps = torch.randn_like(sigma)
+    return mu + eps * sigma
+
+
+class ClassifierHead(nn.Module):
+    """Latent -> class logits. Dataset-agnostic (n_classes read from data)."""
+
+    def __init__(self, latent_dim: int = 64, n_classes: int = 3):
+        super().__init__()
+        self.fc = nn.Linear(latent_dim, n_classes)
+
+    def forward(self, z):
+        return self.fc(z)
+
+
+class HALOSingleDomain(nn.Module):
+    """Encoder + classifier head for a single dataset used as both source and
+    target (no OT term — nothing to transport against with only one domain).
+    Forward returns (logits, mu, sigma), same shape as HALO's full forward()
+    minus the domain argument."""
+
+    def __init__(self, in_dim: int, hidden_dim: int = 128, latent_dim: int = 64,
+                 n_classes: int = 3):
+        super().__init__()
+        self.encoder = DomainEncoder(in_dim, hidden_dim, latent_dim)
+        self.head = ClassifierHead(latent_dim, n_classes)
+
+    def forward(self, x, sample: bool = True):
+        mu, sigma = self.encoder(x)
+        z = reparameterize(mu, sigma, sample=sample)
+        logits = self.head(z)
+        return logits, mu, sigma
