@@ -17,6 +17,12 @@ Fisher–Rao + Semantic FGW Alignment
         ↓
 Affective Prediction
 ```
+## Architecture
+
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/7c980983-e5fe-4997-a4cd-02d548174a89" />
+
+**Figure:** Overview of the HALO framework for learning transferable affective representations across heterogeneous physiological datasets.
+
 ## Repository
 ```text
 HALO/
