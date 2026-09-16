@@ -6,7 +6,3 @@ pyriemann>=0.5
 PyYAML>=6.0
 tqdm>=4.65
 
-# Optional, only needed if you enable the graph/GCN encoder variant
-# (see README "Note on the torch_geometric GCN loader")
-# torch_geometric
-# pywt
