@@ -1,0 +1,4 @@
+# Grid searched on the source validation fold (halo/selection.py). Edit freely.
+alpha: [0.3, 0.5, 0.7]
+eps: [0.05, 0.1]
+lam_gw: [0.1, 0.5]

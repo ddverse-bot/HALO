@@ -1,0 +1,11 @@
+# Experimental protocol (paper, Sec. 3 and 4). Overridable from the CLI.
+protocol:
+  label_fracs: [0.01, 0.03, 0.05, 0.10, 0.20]   # fraction of the TARGET training set that is labelled
+  seeds: [0, 1, 2, 3, 4]                         # results are mean +- std over these 5 seeds
+  select_hparams: true                           # choose hyper-parameters on the SOURCE validation fold
+  select_seeds: [100, 101]                       # separate from the evaluation seeds
+  select_label_frac: 0.05
+halo:                                            # HaloConfig overrides (see halo/trainer.py)
+  anchor_by: subject
+  solver: entropic
+  unbalanced: true

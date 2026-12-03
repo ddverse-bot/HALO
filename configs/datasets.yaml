@@ -1,0 +1,57 @@
+# Dataset configuration. Obtain each corpus under its own licence/terms and set raw_root.
+# These are starting templates: inspect your downloaded files and adjust channel/column names.
+common:
+  gamma: 0.01
+  win_s: 4.0
+  stride_s: 4.0
+  max_windows_per_trial: 20
+
+datasets:
+  seed:
+    raw_root: ""
+    prepared: data/seed.npz
+    fs: 200
+    band: [1, 50]
+    channels: 62
+    labels: {-1: 0, 0: 1, 1: 2}
+    access_url: "https://www.kaggle.com/datasets/daviderusso7/seed-dataset"
+
+  seediv:
+    raw_root: ""
+    prepared: data/seediv.npz
+    fs: 200
+    band: [1, 50]
+    channels: 62
+    access_url: "https://www.kaggle.com/datasets/phhasian0710/seed-iv"
+
+  brainwave:
+    raw_root: ""
+    prepared: data/brainwave.npz
+    glob: "**/*.csv"
+    filename_regex: "(?P<label>negative|neutral|positive)"
+    subject_regex: "(?P<subject>subject\\d+|sub\\d+|[mf]\\d*)"
+    channels: [RAW_TP9, RAW_AF7, RAW_AF8, RAW_TP10]
+    fs: 150
+    band: [1, 40]
+    label_map: {negative: 0, neutral: 1, positive: 2}
+    access_url: "https://www.kaggle.com/datasets/birdy654/eeg-brainwave-dataset-feeling-emotions"
+
+  case:
+    raw_root: ""
+    prepared: data/case.npz
+    fs: 1000
+    channels: [ecg, bvp, gsr, rsp, skt, emg_zygo, emg_coru, emg_trap]
+    keep_videos: [1, 2, 3, 4, 5, 6, 7, 8]
+    rating_range: [0.5, 9.5]
+    access_url: "https://www.kaggle.com/datasets/jotiradityabanerjee/case-dataset"
+
+  swell:
+    raw_root: ""
+    prepared: data/swell.npz
+    glob: "**/*.csv"
+    filename_regex: "p(?P<subject>\\d+).*?(?P<label>[NRTI])"
+    channels: []  # REQUIRED: set to numeric time-series columns in your downloaded export
+    fs: 128        # REQUIRED: set to the sampling rate of the exported time series
+    band: null
+    label_map: {N: 0, R: 0, T: 1, I: 1}
+    access_url: "https://www.kaggle.com/code/robertovicario/swell-kw-stress-detection/input?select=hrv+dataset"

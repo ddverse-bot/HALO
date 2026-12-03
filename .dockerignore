@@ -1,0 +1,6 @@
+data/
+raw/
+results/
+.git/
+__pycache__/
+*.npz

@@ -1,0 +1,10 @@
+# docker compose run --rm halo scripts/prepare_data.py --dataset seed --root /raw/SEED/Preprocessed_EEG
+# docker compose run --rm halo train.py --source seed --target case
+services:
+  halo:
+    build: .
+    volumes:
+      - ${HALO_RAW_DIR:-./raw}:/raw:ro        # YOUR raw datasets (read-only, never copied into the image)
+      - ./data:/workspace/data                # prepared .npz covariance files
+      - ./results:/workspace/results
+      - ./configs:/workspace/configs
