@@ -3,9 +3,9 @@
 **HALO (Affective Transfer by Matching Geometry)** is a geometry-aware framework for cross-corpus affective transfer. It addresses two challenges in physiological affective computing:
 
 - **Heterogeneous sensor spaces:** Source and target datasets may contain different numbers of channels and different signal modalities.
-- **Heterogeneous label spaces:** Datasets may use discrete emotion classes, continuous valence–arousal annotations, or stress labels.
+- **Heterogeneous label spaces:** Datasets may use discrete emotion classes, continuous valence-arousal annotations, or stress labels.
 
-Rather than requiring identical feature dimensions and label sets, HALO aligns the internal geometry of covariance representations and maps different affective labels onto a shared valence–arousal plane.
+Rather than requiring identical feature dimensions and label sets, HALO aligns the internal geometry of covariance representations and maps different affective labels onto a shared valence-arousal plane.
 
 ## 1. Method Overview
 
@@ -14,7 +14,7 @@ HALO combines four main components:
 1. **Covariance representation:** Each signal window is represented by a shrinkage covariance matrix, providing a symmetric positive-definite (SPD) representation.
 2. **Riemannian geometry:** Covariance matrices are compared using the affine-invariant Riemannian metric, corresponding to the Fisher–Rao metric for Gaussian signals. Each corpus is represented as a metric measure space.
 3. **Fused Gromov–Wasserstein alignment:** An entropic, unbalanced FGW objective aligns source and target distributions using their internal geometric structure alongside feature and label information. This permits alignment across different sensor dimensions.
-4. **Shared affect representation:** Corpus-specific encoders map representations onto a common valence–arousal plane. Discrete emotions, continuous affect ratings and stress labels are interpreted as different readings of this shared space.
+4. **Shared affect representation:** Corpus-specific encoders map representations onto a common valence-arousal plane. Discrete emotions, continuous affect ratings and stress labels are interpreted as different readings of this shared space.
 
 A target similarity graph and semi-supervised label propagation incorporate the limited labelled target observations. The encoders and prediction head are trained jointly with the transport alignment.
 
