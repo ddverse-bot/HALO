@@ -32,8 +32,6 @@ The paper evaluates HALO on five physiological datasets spanning two modalities 
 
 The experiments consider target-label budgets of **1%, 3%, 5%, 10% and 20%**. 
 
-Raw datasets are not included in this repository. Users must obtain them independently and comply with their respective access conditions and licences.
-
 ## Architecture
 
 <img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/7c980983-e5fe-4997-a4cd-02d548174a89" />
