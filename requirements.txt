@@ -1,8 +1,0 @@
-torch>=2.0
-numpy>=1.24
-pandas>=1.5
-scikit-learn>=1.2
-pyriemann>=0.5
-PyYAML>=6.0
-tqdm>=4.65
-
