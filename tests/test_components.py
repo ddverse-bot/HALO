@@ -1,4 +1,3 @@
-"""Unit checks of the pieces against the paper's equations.  python -m pytest tests  (or python tests/test_components.py)"""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import numpy as np, torch
@@ -16,7 +15,7 @@ def rand_spd(n, p):
     return A @ A.transpose(-1, -2) / p + 0.5 * torch.eye(p, dtype=torch.float64)
 
 
-# ---------------- geometry: Eqs. (1)-(3) ----------------
+# ---------------- geometry----------------
 def test_shrinkage_eq1():
     X = torch.randn(5, 400, dtype=torch.float64)
     C = shrinkage_cov(X, gamma=0.01)
@@ -29,7 +28,6 @@ def test_airm_properties():
     C = rand_spd(6, 5)
     D = airm_pairwise(C.float())
     assert torch.allclose(D, D.T) and D.diagonal().abs().max() < 1e-6
-    # Eq. (2) directly
     l = torch.linalg.eigvals(torch.linalg.inv(C[0]) @ C[1]).real
     assert abs(D[0, 1].item() - torch.log(l).pow(2).sum().sqrt().item()) < 1e-3
     # congruence invariance  C -> A C A^T
@@ -49,7 +47,7 @@ def test_tangent_map_eq3():
     assert s.mean(0).norm() < 1e-2
 
 
-# ---------------- OT: Eq. (4) ----------------
+# ---------------- OT----------------
 def _toy(n=7, m=5):
     Ds = airm_pairwise(rand_spd(n, 4).float()); Dt = airm_pairwise(rand_spd(m, 3).float())
     return (Ds / Ds.mean()).double(), (Dt / Dt.mean()).double(), torch.rand(n, m, dtype=torch.float64)
@@ -84,7 +82,7 @@ def test_unbalanced_vs_balanced_marginals():
     assert not torch.allclose(pu.sum(1), torch.full((7,), 1 / 7), atol=1e-3)   # marginals are free to move
 
 
-# ---------------- affect plane (Sec. 2.2) ----------------
+# ---------------- affect plane ----------------
 def test_stress_region_and_labels():
     pl = Plane(); pl.a0.fill_(0.0); pl.v0.fill_(0.0)
     assert pl.p_stress(STRESS_POS[None])[0] > 0.9 and pl.p_stress(CALM_POS[None])[0] < 0.1
