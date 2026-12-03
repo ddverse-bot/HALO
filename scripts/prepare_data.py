@@ -1,14 +1,3 @@
-"""Convert permitted raw dataset files to HALO covariance corpora.
-
-The readers intentionally do not download or redistribute datasets. Inspect the downloaded
-file layout and edit configs/datasets.yaml when column names, sampling rates or naming differ.
-
-Examples:
-  python scripts/prepare_data.py --dataset seed --root /path/to/SEED
-  python scripts/prepare_data.py --dataset seediv --root /path/to/SEED-IV
-  python scripts/prepare_data.py --dataset swell --root /path/to/SWELL
-  python scripts/prepare_data.py --dataset all
-"""
 import argparse
 import glob
 import os
