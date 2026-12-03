@@ -1,4 +1,3 @@
-"""python tests/smoke_test.py  -- runs HALO on synthetic data (no real corpora needed)."""
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import torch
