@@ -1,7 +1,3 @@
-"""Inspect a prepared HALO corpus without training a model.
-
-Usage: python scripts/validate_corpus.py --dataset seed --path data/seed.npz
-"""
 import argparse
 import os
 import sys
